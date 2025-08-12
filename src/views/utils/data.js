@@ -1,0 +1,62 @@
+export const UI_InputFields = {
+    workpanelData: [
+        {
+            id: 1,
+            className: "",
+            labelName: "Type",
+            name: "",
+            options: [
+                { value: "", label: "Select Type" },
+                { value: "mysql", label: "MySQL" },
+                { value: "postgres", label: "PostgreSQL" },
+                { value: "mssql", label: "MS SQL Server" },
+            ],
+            value: "",
+            onChange: (e) => console.log(e.target.value),
+            type: "text",
+            category: "normal_select",
+            placeholder: "Username",
+        },
+        {
+            id: 2,
+            className: "",
+            name: "",
+            value: "",
+            onChange: (e) => console.log(e.target.value),
+            type: "text",
+            category: "input",
+            placeholder: "Username",
+        },
+        {
+            id: 3,
+            className: "",
+            name: "",
+            value: "",
+            onChange: (e) => console.log(e.target.value),
+            type: "text",
+            category: "input",
+            placeholder: "Username",
+        },
+        {
+            id: 4,
+            className: "",
+            name: "",
+            value: "",
+            onChange: (e) => console.log(e.target.value),
+            type: "text",
+            category: "input",
+            placeholder: "Username",
+        },
+        {
+            id: 5,
+            className: "",
+            name: "",
+            value: "",
+            onChange: (e) => console.log(e.target.value),
+            type: "text",
+            category: "normal_select",
+            placeholder: "Username",
+        },
+
+    ]
+}

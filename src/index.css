@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+:root {
+  --vh-height: 100vh;
+  --header-height: 6.5rem;
+
+  --dark-1 : #191926;
+
+  --grey-1: #878d9b;
+  --grey-2: #b0b9c3;
+
+  --text-12: 0.75rem;
+}
+
+.text-12 {
+  font-size: var(--text-12);
+}
+
+.text-dark-1 {
+  color: var(--dark-1);
+}
+
+.text-grey-1 {
+  color: var(--grey-1);
+}
+
+.text-grey-2 {
+  color: var(--grey-2);
+}
+
+textarea.form-control {
+  resize: none;
+}
+
+header.header {
+  height: var(--header-height);
+  /* padding: 10px; */
+}
+
+.main-content-height {
+  height: calc(var(--vh-height) - var(--header-height));
+overflow-y: auto;
+}
