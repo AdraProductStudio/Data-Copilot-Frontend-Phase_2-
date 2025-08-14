@@ -1,10 +1,20 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import CustomInput from '../../reusableComponents/CustomInput';
 import { UI_InputFields } from '../utils/data';
 import { InputFunction } from '../../reusableFunctions/InputFunction';
+import axios from 'axios';
+import GlobalContext from '../../hooks/GlobalContext';
+
+const URL = `${import.meta.env.VITE_REACT_APP_API_URL}`
+
 
 const WorkFlowPanelRDBMS = () => {
+
+    const {
+        conversationId,
+    } = useContext(GlobalContext)
+
     const [showPassword, setShowPassword] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     const [formData, setFormData] = useState({
@@ -41,18 +51,39 @@ const WorkFlowPanelRDBMS = () => {
         return Object.keys(tempErrors).length === 0;
     };
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
+    const handleSubmit = async (e) => {
         setSubmitted(true);
         if (validate()) {
-            console.log("Form Data:", formData);
+            try {
+                let payload;
+                payload = {
+                    msg: JSON.stringify({
+                        type: formData.type,
+                        host: formData.host,
+                        port: formData.port,
+                        database: formData.database,
+                        username: formData.username,
+                        password: formData.password,
+                    }),
+                    conversation_id: conversationId
+                }
+
+
+                const response = await axios.post(`${URL}/chat`, payload);
+                console.log("response.data", response.data);
+
+
+            } catch (error) {
+                console.log(error)
+            }
+
         }
     };
 
     return (
         <>
             <h3 className="mb-4 text-dark-1">RDBMS Form</h3>
-            <form className="w-50" onSubmit={handleSubmit}>
+            <form className="w-50" >
                 {/* TYPE */}
                 <div className="mb-3">
                     <label htmlFor="type" className="form-label">Type</label>
@@ -157,7 +188,7 @@ const WorkFlowPanelRDBMS = () => {
                 } */}
 
                 {/* SUBMIT */}
-                <button type="submit" className="btn btn-primary">Submit</button>
+                <button type="button" className="btn btn-primary mt-4" onClick={handleSubmit}>Submit</button>
             </form>
         </>
     );

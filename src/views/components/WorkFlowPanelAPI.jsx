@@ -39,6 +39,21 @@ const WorkFlowPanelAPI = () => {
             return;
         }
 
+        try {
+            let payload = {
+                type: "mysql",
+                host: "adra-centralized-db.c9u02kwm21of.ap-south-1.rds.amazonaws.com",
+                port: 3306,
+                username: "airflow",
+                password: "Adra@123",
+                database: "airflow_test",
+                ingestion_type: "jdbc",
+
+            }
+        } catch (error) {
+            console.log(error)
+        }
+
         console.log("Form submitted:", formData);
     };
 
@@ -112,7 +127,7 @@ const WorkFlowPanelAPI = () => {
                     {errors.method && <div className="text-danger">{errors.method}</div>}
                 </div>
 
-                <button type="submit" className="btn btn-primary">Submit</button>
+                <button type="submit" className="btn btn-primary mt-4">Submit</button>
             </form>
         </>
     );
