@@ -207,7 +207,7 @@ const Chat = () => {
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={handleKeyDown}
                     className="form-control"
-                    placeholder="Type your message..."
+                    placeholder="Type your message.."
                     disabled={loading}
                 />
                 <button
